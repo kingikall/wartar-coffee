@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembayaran • WARTAR</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;transition:all .25s cubic-bezier(.4,0,.2,1)}
+body{
+background:#0e0e12;
+color:#fff;
+padding:20px;
+opacity:0;
+animation:pageEnter .4s ease forwards
+}
+@keyframes pageEnter{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
+}
+h2{margin-bottom:15px}
+.card{
+background:#18181f;
+border:1px solid #24242c;
+border-radius:16px;
+padding:15px;
+margin-bottom:15px
+}
+.card:hover{
+border-color:#a855f7;
+box-shadow:0 20px 40px rgba(168,85,247,.25)
+}
+.item{font-size:13px;margin-bottom:6px}
+.total{margin-top:10px;font-weight:600}
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:12px;
+background:#a855f7;
+color:#fff;
+font-weight:600;
+cursor:pointer
+}
+button:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 30px rgba(168,85,247,.4)
+}
+button:active{transform:scale(.96)}
+.secondary{background:#2a2a35}
+</style>
+</head>
+<body>
+
+<h2>Ringkasan Order</h2>
+
+<div class="card" id="orderBox"></div>
+
+<div class="card">
+<button onclick="bayarTunai()">Tunai</button>
+<button class="secondary" onclick="go('non_tunai.html')">Non Tunai</button>
+<button class="secondary" onclick="history.back()">Kembali</button>
+</div>
+
+<script>
+const data=JSON.parse(localStorage.getItem("order"))
+if(!data) location.href="index.html"
+
+function render(){
+let html=""
+data.items.forEach(i=>{html+=`<div class="item">${i}</div>`})
+html+=`<div class="total">Total: Rp ${data.total}</div>`
+orderBox.innerHTML=html
+}
+render()
+
+function go(url){
+document.body.style.opacity="0"
+document.body.style.transform="translateY(10px)"
+setTimeout(()=>{window.location.href=url},200)
+}
+
+function bayarTunai(){
+let text="Halo%0ANama:"+data.nama+
+"%0ATotal:"+data.total+
+"%0AMetode:Tunai"
+window.location.href="https://wa.me/6282317304188?text="+text
+}
+</script>
+
+</body>
+</html>

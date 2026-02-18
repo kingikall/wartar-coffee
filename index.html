@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARTAR COFFEE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;transition:all .25s cubic-bezier(.4,0,.2,1)}
+body{
+background:#0e0e12;
+color:#fff;
+padding:20px;
+opacity:0;
+animation:pageEnter .5s ease forwards
+}
+@keyframes pageEnter{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
+}
+h1{font-size:22px;font-weight:700}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-top:20px;
+}
+.card{
+background:#18181f;
+border:1px solid #24242c;
+border-radius:16px;
+overflow:hidden;
+}
+.card:hover{
+border-color:#a855f7;
+transform:translateY(-5px);
+box-shadow:0 20px 40px rgba(168,85,247,.25)
+}
+.product-img{
+width:100%;
+aspect-ratio:1/1;
+object-fit:cover;
+background:#111;
+}
+.card:hover .product-img{transform:scale(1.06)}
+.card-body{padding:12px}
+.card-body h3{font-size:14px;margin-bottom:4px}
+.desc{font-size:11px;opacity:0.7;margin-bottom:6px}
+.price{font-size:12px;margin-bottom:8px}
+.badge{
+display:inline-block;
+background:#a855f7;
+color:#000;
+font-size:10px;
+padding:3px 6px;
+border-radius:6px;
+margin-bottom:6px
+}
+.qty{
+width:60px;
+padding:6px;
+border:none;
+border-radius:8px;
+text-align:center;
+font-weight:600
+}
+.qty:focus{
+outline:none;
+box-shadow:0 0 0 2px rgba(168,85,247,.6);
+transform:scale(1.05)
+}
+.form{margin-top:25px}
+
+/* floating input */
+.input-group{
+position:relative;
+margin-top:15px
+}
+.input-group input{
+width:100%;
+padding:16px 10px 8px 10px;
+border:none;
+border-radius:10px;
+background:#18181f;
+color:#fff
+}
+.input-group label{
+position:absolute;
+left:10px;
+top:14px;
+font-size:13px;
+color:#777;
+pointer-events:none;
+transition:.2s ease
+}
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label{
+top:4px;
+font-size:10px;
+color:#a855f7
+}
+.input-group input:focus{
+outline:none;
+box-shadow:0 0 0 2px rgba(168,85,247,.6);
+transform:scale(1.02)
+}
+
+.radio-group{margin-top:15px;font-size:13px}
+.radio-group label{margin-right:15px}
+.total-box{margin-top:20px;font-weight:600}
+button{
+width:100%;
+margin-top:15px;
+padding:12px;
+border:none;
+border-radius:12px;
+background:#a855f7;
+color:#fff;
+font-weight:600;
+cursor:pointer;
+position:relative;
+overflow:hidden
+}
+button:hover:not(:disabled){
+transform:translateY(-4px);
+box-shadow:0 12px 30px rgba(168,85,247,.4)
+}
+button:active{transform:scale(.96)}
+button:disabled{opacity:0.4;cursor:not-allowed}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<h1>WARTAR COFFEE</h1>
+
+<div class="grid">
+<div class="card">
+<img src="kopi-susu.jpg" class="product-img">
+<div class="card-body">
+<span class="badge">Best Seller</span>
+<h3>Kopi Susu Gula Aren</h3>
+<div class="desc">Espresso, susu, gula aren legit.</div>
+<div class="price">Dine In 3k • Take Away 5k</div>
+<input type="number" class="qty" data-nama="Kopi Susu Gula Aren" value="0" min="0">
+</div>
+</div>
+
+<div class="card">
+<img src="kopi-lemon.jpg" class="product-img">
+<div class="card-body">
+<h3>Kopi Lemon</h3>
+<div class="desc">Espresso + citrus fresh.</div>
+<div class="price">Dine In 3k • Take Away 5k</div>
+<input type="number" class="qty" data-nama="Kopi Lemon" value="0" min="0">
+</div>
+</div>
+
+<div class="card">
+<img src="matcha.jpg" class="product-img">
+<div class="card-body">
+<h3>Matcha</h3>
+<div class="desc">Matcha bold no ribet.</div>
+<div class="price">Dine In 3k • Take Away 5k</div>
+<input type="number" class="qty" data-nama="Matcha" value="0" min="0">
+</div>
+</div>
+
+<div class="card">
+<img src="matcha-latte.jpg" class="product-img">
+<div class="card-body">
+<span class="badge">Best Seller</span>
+<h3>Matcha Latte</h3>
+<div class="desc">Matcha creamy balance.</div>
+<div class="price">Dine In 3k • Take Away 5k</div>
+<input type="number" class="qty" data-nama="Matcha Latte" value="0" min="0">
+</div>
+</div>
+</div>
+
+<div class="form">
+<div class="input-group">
+<input type="text" id="nama" placeholder=" " required>
+<label>Nama Cust</label>
+</div>
+
+<div class="radio-group">
+Tipe:
+<label><input type="radio" name="tipe" value="Dine In"> Dine In</label>
+<label><input type="radio" name="tipe" value="Take Away"> Take Away</label>
+</div>
+</div>
+
+<div class="total-box">
+Total: Rp <span id="total">0</span>
+</div>
+
+<button id="lanjut" onclick="lanjut()" disabled>Lanjut ke Pembayaran</button>
+
+<script>
+const hargaDine=3000
+const hargaTake=5000
+
+function animateTotal(target){
+let el=document.getElementById("total")
+let start=parseInt(el.innerText)||0
+let range=target-start
+let step=range/15
+let i=0
+let interval=setInterval(()=>{
+i++
+el.innerText=Math.round(start+step*i)
+if(i>=15){el.innerText=target;clearInterval(interval)}
+},15)
+}
+
+function hitung(){
+const tipe=document.querySelector('input[name="tipe"]:checked')
+let total=0
+document.querySelectorAll(".qty").forEach(q=>{
+if(q.value>0){
+let harga=tipe?.value==="Take Away"?hargaTake:hargaDine
+total+=q.value*harga
+}
+})
+animateTotal(total)
+document.getElementById("lanjut").disabled=total===0
+}
+
+document.querySelectorAll(".qty").forEach(q=>q.addEventListener("input",hitung))
+document.querySelectorAll('input[name="tipe"]').forEach(r=>r.addEventListener("change",hitung))
+
+function go(url){
+document.body.style.opacity="0"
+document.body.style.transform="translateY(10px)"
+setTimeout(()=>{window.location.href=url},200)
+}
+
+function lanjut(){
+const nama=document.getElementById("nama").value.trim()
+const tipe=document.querySelector('input[name="tipe"]:checked')
+if(!nama||!tipe){alert("Isi dulu yang lengkap");return}
+let items=[]
+let total=0
+document.querySelectorAll(".qty").forEach(q=>{
+if(q.value>0){
+let harga=tipe.value==="Take Away"?hargaTake:hargaDine
+total+=q.value*harga
+items.push(q.dataset.nama+" x"+q.value)
+}
+})
+localStorage.setItem("order",JSON.stringify({nama:nama,tipe:tipe.value,items:items,total:total}))
+go("payment.html")
+}
+</script>
+
+</body>
+</html>
